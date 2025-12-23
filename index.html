@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>투사체 운동 시뮬레이션</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>투사체 운동 (Projectile Motion)</h1>
+      <div class="controls">
+        <label>
+          초기 속도 v0 (m/s)
+          <input id="speed" type="number" min="0" step="1" value="30" />
+        </label>
+        <label>
+          발사 각도 θ (deg)
+          <input id="angle" type="number" min="0" max="180" step="1" value="45" />
+        </label>
+        <label>
+          줌 배율 (x)
+          <input id="zoom" type="range" min="0.5" max="3" step="0.1" value="1" />
+        </label>
+        <span id="zoomLabel">1.0x</span>
+        <label>
+          시간 배속 (x)
+          <input id="timeScale" type="range" min="0.25" max="4" step="0.25" value="1" />
+        </label>
+        <span id="timeScaleLabel">1.0x</span>
+        <button id="startBtn">시작</button>
+        <button id="pauseBtn">일시정지</button>
+        <button id="resetBtn">리셋</button>
+      </div>
+      <canvas id="scene" width="900" height="450"></canvas>
+      <p class="hint">
+        수식: x(t) = v0 cosθ · t, y(t) = v0 sinθ · t − (1/2) g t² (g = 9.81 m/s²)
+      </p>
+
+      <div class="graphs-header">
+        <button id="toggleGraphs">그래프 열기</button>
+        <span class="graphs-hint">시간에 따른 거리 x(t), 높이 y(t), 속도 |v|(t)</span>
+      </div>
+      <div id="graphsPanel" class="graphs hidden">
+        <div class="graph-row">
+          <label>거리 x(t)</label>
+          <canvas id="graphX" width="900" height="140"></canvas>
+        </div>
+        <div class="graph-row">
+          <label>높이 y(t)</label>
+          <canvas id="graphY" width="900" height="140"></canvas>
+        </div>
+        <div class="graph-row">
+          <label>속도 |v|(t)</label>
+          <canvas id="graphV" width="900" height="140"></canvas>
+        </div>
+      </div>
+
+      <div class="snapshots">
+        <div class="snapshots-header">
+          <button id="saveSnapshot">스냅샷 저장</button>
+          <span class="snapshots-hint">현재 궤적/그래프를 저장해 비교할 수 있어요</span>
+        </div>
+        <div id="snapshotList" class="snapshot-list"></div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+  </html>
+
+
